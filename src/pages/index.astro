@@ -1,5 +1,6 @@
 ---
 const name = "Asger Claudius Stadil";
+const API_URL = import.meta.env.PUBLIC_API_URL || "http://127.0.0.1:8000";
 ---
 
 <html lang="en">
@@ -11,5 +12,14 @@ const name = "Asger Claudius Stadil";
   <body style="font-family: system-ui; padding: 40px;">
     <h1>{name}</h1>
     <p>✅ Website is live.</p>
+
+    <h2 id="api">Loading API...</h2>
+
+	<script define:vars={{ API_URL }}>
+	fetch(`${API_URL}/api/hello`)
+		.then(r => r.json())
+		.then(data => document.getElementById("api").innerText = data.message)
+		.catch(err => document.getElementById("api").innerText = "API failed: " + err);
+	</script>
   </body>
 </html>
